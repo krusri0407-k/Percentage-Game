@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ใช่หรือไม่? ศึกพิชิตร้อยละ</title>
+<style>
+:root{--navy:#10153f;--purple:#542b91;--pink:#ef4d9b;--gold:#ffd166;--cyan:#54d8ff;--green:#20b878;--red:#e94e68;--ink:#172044}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;background:radial-gradient(circle at 15% 10%,#5e3aa4 0,transparent 32%),radial-gradient(circle at 85% 20%,#a52f82 0,transparent 30%),linear-gradient(145deg,#0b1237,#17144d 55%,#301452);background-attachment:fixed}
+button,input{font:inherit}button{cursor:pointer;border:0;border-radius:14px;padding:13px 19px;font-weight:800;color:#fff;background:linear-gradient(135deg,#6549c8,#a63eaa);box-shadow:0 5px 0 #271b63,0 10px 20px #0005;transition:.15s}button:hover{filter:brightness(1.13);transform:translateY(-2px)}button:active{transform:translateY(2px);box-shadow:0 2px 0 #271b63}button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.primary{background:linear-gradient(135deg,#f4b942,#ff8d48);color:#34214a;box-shadow:0 5px 0 #a35b27,0 10px 20px #0005}.yes{background:linear-gradient(135deg,#13a96c,#48d69b);box-shadow:0 5px 0 #087248}.no{background:linear-gradient(135deg,#d93660,#ff7185);box-shadow:0 5px 0 #922344}.ghost{background:#ffffff16;box-shadow:none;border:1px solid #ffffff35}.danger{background:#a92e52;box-shadow:0 4px 0 #641c36}
+header{text-align:center;padding:26px 16px 12px}header .eyebrow{letter-spacing:4px;color:#f9c8f0;font-size:.78rem;font-weight:900}h1{font-size:clamp(2rem,6vw,4rem);margin:5px 0;color:#fff;text-shadow:0 4px 0 #49247b,0 0 22px #ff8bd2}header p{margin:0;color:#d8d8ff;font-weight:700;letter-spacing:1px}
+main{width:min(1100px,94vw);margin:12px auto 50px}.panel{background:linear-gradient(145deg,#ffffff19,#ffffff0a);border:1px solid #ffffff35;border-radius:24px;padding:clamp(16px,3vw,28px);box-shadow:0 18px 45px #05072077,inset 0 1px #ffffff25;backdrop-filter:blur(12px);margin-bottom:18px}
+h2{margin:0 0 14px;font-size:1.45rem;color:#ffe29b}.muted{color:#d7d7f3}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.row .fit{flex:0 0 auto}input{min-width:0;padding:14px 15px;border-radius:12px;border:2px solid #aaa3;background:#fff;color:#172044;width:100%;font-weight:700}
+.player-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px;margin:16px 0}.player-chip{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:#ffffff17;border:1px solid #ffffff30;border-radius:12px;font-weight:750}.player-chip button{padding:5px 10px;border-radius:8px;box-shadow:none;background:#ffffff20}
+.hidden{display:none!important}.center{text-align:center}.big{font-size:clamp(1.4rem,4vw,2.4rem);font-weight:950}.gold{color:var(--gold)}.vs{font-size:clamp(2rem,7vw,4rem);font-weight:1000;color:var(--gold);text-shadow:0 4px #8c4b2b}.duel{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;text-align:center}.fighter{padding:18px 10px;border-radius:18px;background:linear-gradient(145deg,#ffffff24,#ffffff0b);border:1px solid #ffffff45;min-width:0}.fighter .name{font-size:clamp(1.1rem,3vw,1.8rem);font-weight:900;overflow-wrap:anywhere}
+.progress{height:10px;background:#ffffff25;border-radius:20px;overflow:hidden;margin:12px 0}.progress>div{height:100%;background:linear-gradient(90deg,#55e6ce,#ffd166);width:0%;transition:width .2s}
+.question{font-size:clamp(1.2rem,3.4vw,2rem);font-weight:900;line-height:1.55;text-align:center;padding:22px 12px;background:#090f38a8;border:1px solid #ffffff30;border-radius:18px;margin:16px 0}.timer{font-size:1.5rem;font-weight:950;color:#ffe29b;text-align:center}.answer-buttons{display:grid;grid-template-columns:1fr 1fr;gap:12px}.answer-buttons button{font-size:1.3rem;padding:18px}.turn-note{padding:12px;border-radius:12px;background:#ffd16620;border:1px solid #ffd16666;text-align:center;font-weight:800;margin:10px 0}
+.scoreline{display:flex;justify-content:space-around;gap:10px;flex-wrap:wrap;font-weight:850}.scorebox{padding:12px 18px;background:#ffffff16;border-radius:12px;min-width:130px;text-align:center}.scorebox strong{display:block;font-size:1.6rem;color:#ffe29b}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.result-card{background:#ffffff14;border-radius:15px;padding:14px;border:1px solid #ffffff2b}.correct{color:#69f0b4}.wrong{color:#ff9bad}.explain{background:#080e35a8;padding:14px;border-radius:13px;margin:12px 0;line-height:1.65}
+.bracket{display:flex;gap:12px;overflow-x:auto;padding:8px 0 14px;align-items:flex-start}.round-col{min-width:210px;max-width:260px;flex:1}.round-col h3{text-align:center;color:#ffe29b;font-size:1rem}.match-card{background:#ffffff13;border:1px solid #ffffff2b;border-radius:12px;padding:10px;margin-bottom:9px;font-size:.88rem}.match-card .winner{color:#6ef0b0;font-weight:900}.match-card .loser{color:#ff9bad;text-decoration:line-through}.match-card small{color:#d4d3f0}
+.champion{position:relative;overflow:hidden;text-align:center;padding:35px 15px}.trophy{font-size:clamp(5rem,15vw,9rem);filter:drop-shadow(0 10px 10px #0008);animation:bob 2s infinite ease-in-out}@keyframes bob{50%{transform:translateY(-12px) rotate(3deg)}}.champion h2{font-size:clamp(2.2rem,7vw,4.5rem);color:#ffe28b;text-shadow:0 4px #925c1b;margin:4px}.champion .champ-name{font-size:clamp(1.7rem,5vw,3rem);font-weight:1000;overflow-wrap:anywhere}.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}.confetti i{position:absolute;top:-20px;width:9px;height:15px;animation:fall 3.8s linear infinite;opacity:.9}@keyframes fall{to{transform:translateY(650px) rotate(720deg)}}
+footer{text-align:center;color:#bdbce2;font-size:.8rem;padding:0 10px 25px}
+@media(max-width:600px){.duel{gap:5px}.fighter{padding:14px 5px}.answer-buttons button{font-size:1.1rem;padding:16px 8px}.result-grid{grid-template-columns:1fr}.panel{border-radius:18px}.row .fit{flex:1}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">MATH GAME SHOW • GRADE 6</div><h1>ใช่หรือไม่?</h1><p>YES OR NO : PERCENTAGE BATTLE</p></header>
+<main>
+<section id="setup" class="panel">
+<h2>🏁 ลงทะเบียนผู้เข้าแข่งขัน</h2>
+<p class="muted">เพิ่มผู้เล่น 2–32 คน ระบบจะสุ่มจับคู่และคัดออกจนเหลือแชมป์เพียงหนึ่งเดียว</p>
+<div class="row"><input id="playerName" maxlength="28" placeholder="พิมพ์ชื่อผู้เข้าแข่งขัน"><button id="addBtn" class="fit">＋ เพิ่มรายชื่อ</button></div>
+<div class="row" style="margin-top:12px"><div class="muted">ผู้เข้าแข่งขัน <b id="count">0</b> / 32 คน</div><button id="startBtn" class="primary fit" disabled>เริ่มการแข่งขัน ▶</button></div>
+<div id="players" class="player-list"></div>
+<div class="row"><button id="demoBtn" class="ghost">ใส่รายชื่อทดลอง 8 คน</button><button id="clearBtn" class="ghost">ล้างรายชื่อ</button></div>
+</section>
+
+<section id="game" class="hidden">
+<div class="panel">
+<div class="row"><div><div class="muted" id="roundLabel">รอบแรก</div><div class="big" id="matchLabel">คู่ที่ 1</div></div><div class="fit"><button id="backBtn" class="ghost">↩ กลับหน้าหลัก</button></div></div>
+<div class="duel"><div class="fighter"><div class="muted">ผู้แข่งขัน A</div><div class="name" id="nameA">-</div><div class="muted" id="scoreA">0 คะแนน</div></div><div class="vs">VS</div><div class="fighter"><div class="muted">ผู้แข่งขัน B</div><div class="name" id="nameB">-</div><div class="muted" id="scoreB">0 คะแนน</div></div></div>
+<div class="progress"><div id="qProgress"></div></div><div class="scoreline"><span id="qLabel">ข้อ 1 / 5</span><span id="timer" class="timer">15 วินาที</span><span id="phaseLabel">เตรียมตอบ</span></div>
+<div id="question" class="question">คำถามจะแสดงที่นี่</div>
+<div id="turnNote" class="turn-note">ส่งอุปกรณ์ให้ผู้แข่งขัน A</div>
+<div id="answerArea" class="answer-buttons"><button class="yes" id="yesBtn">✓ ใช่</button><button class="no" id="noBtn">✕ ไม่ใช่</button></div>
+<div id="reveal" class="hidden">
+<div class="result-grid"><div class="result-card" id="answerA"></div><div class="result-card" id="answerB"></div></div>
+<div class="explain" id="explanation"></div><div class="center"><button id="nextQuestion" class="primary">ข้อต่อไป ➜</button></div>
+</div>
+</div>
+<div class="panel"><h2>📊 ตารางการแข่งขัน</h2><div id="bracket" class="bracket"></div></div>
+</section>
+
+<section id="champion" class="panel champion hidden">
+<div class="confetti" id="confetti"></div><div class="trophy">🏆</div><div class="eyebrow">THE ONE AND ONLY</div><h2>CHAMPION</h2><div class="champ-name" id="champName"></div><p class="big gold">สุดยอดนักคณิตศาสตร์พิชิตร้อยละ</p><div id="champStats" class="scoreline"></div><button id="restartBtn" class="primary" style="margin-top:22px">เริ่มเกมใหม่ ↻</button>
+</section>
+</main><footer>เกมการเรียนรู้คณิตศาสตร์ เรื่องร้อยละ • ระดับชั้นประถมศึกษาปีที่ 6</footer>
+<script>
+"use strict";
+// คลังคำถาม 60 ข้อ: answer เป็น true = ใช่, false = ไม่ใช่
+const BANK = [
+["25% ของ 200 เท่ากับ 50",true,"25% = 25/100 ดังนั้น 200 × 25/100 = 50"],
+["50% เท่ากับ 1/2",true,"50/100 ย่อส่วนด้วย 50 ได้ 1/2"],
+["0.75 เท่ากับ 75%",true,"0.75 × 100 = 75%"],
+["10% ของ 500 เท่ากับ 40",false,"500 × 10/100 = 50 ไม่ใช่ 40"],
+["สินค้า 400 บาท ลด 25% เท่ากับลด 100 บาท",true,"400 × 25/100 = 100 บาท"],
+["1/4 เขียนเป็นร้อยละได้ 40%",false,"1/4 = 0.25 = 25%"],
+["0.08 เท่ากับ 8%",true,"0.08 × 100 = 8%"],
+["125% มีค่ามากกว่า 1",true,"125% = 1.25 ซึ่งมากกว่า 1"],
+["3/5 เท่ากับ 60%",true,"3 ÷ 5 = 0.6 = 60%"],
+["20% ของ 80 เท่ากับ 16",true,"80 × 20/100 = 16"],
+["ร้อยละ 7 เขียนเป็นทศนิยมได้ 0.7",false,"7% = 7/100 = 0.07"],
+["0.4 เท่ากับ 4%",false,"0.4 × 100 = 40%"],
+["75% เท่ากับ 3/4",true,"75/100 ย่อส่วนด้วย 25 ได้ 3/4"],
+["2/5 เท่ากับ 20%",false,"2/5 = 0.4 = 40%"],
+["ร้อยละ 100 มีค่าเท่ากับ 1",true,"100/100 = 1"],
+["ร้อยละ 150 เท่ากับ 1.5",true,"150 ÷ 100 = 1.5"],
+["0.025 เท่ากับ 25%",false,"0.025 × 100 = 2.5%"],
+["9/10 เท่ากับ 90%",true,"9 ÷ 10 = 0.9 = 90%"],
+["35% เขียนเป็นเศษส่วนอย่างต่ำได้ 7/20",true,"35/100 หารด้วย 5 ได้ 7/20"],
+["1/5 เท่ากับ 5%",false,"1/5 = 0.2 = 20%"],
+["30% ของ 150 เท่ากับ 45",true,"150 × 30/100 = 45"],
+["5% ของ 600 เท่ากับ 30",true,"600 × 5/100 = 30"],
+["12% ของ 200 เท่ากับ เป็น 24",true,"200 × 12/100 = 24"],
+["40% ของ 90 เท่ากับ 36",true,"90 × 40/100 = 36"],
+["15% ของ 300 เท่ากับ 35",false,"300 × 15/100 = 45"],
+["80% ของ 250 เท่ากับ 200",true,"250 × 80/100 = 200"],
+["2% ของ 1,000 เท่ากับ 20",true,"1,000 × 2/100 = 20"],
+["60% ของ 70 เท่ากับ 42",true,"70 × 60/100 = 42"],
+["ครึ่งหนึ่งของ 360 คิดเป็น 60%",false,"ครึ่งหนึ่งคือ 50%"],
+["25% ของ  ยอด 64 เท่ากับ 16",true,"64 × 25/100 = 16"],
+["5% ของ 80 เท่ากับ 8",false,"80 × 5/100 = 4"],
+["นักเรียน 40 คน เป็นชาย 20 คน คิดเป็น 50%",true,"20/40 × 100 = 50%"],
+["มีลูกบอล 50 ลูก เป็นสีแดง 10 ลูก คิดเป็น 20%",true,"10/50 × 100 = 20%"],
+["ตอบถูก 18 ข้อจาก 20 ข้อ คิดเป็น 90%",true,"18/20 × 100 = 90%"],
+["อ่านหนังสือ 30 หน้า จาก 120 หน้า คิดเป็น 25%",true,"30/120 × 100 = 25%"],
+["มีเงิน 500 บาท ใช้ไป 150 บาท คิดเป็น 20%",false,"150/500 × 100 = 30%"],
+["ถังน้ำมี 80 ลิตร ใช้ไป 20 ลิตร คิดเป็น 25%",true,"20/80 × 100 = 25%"],
+["นักเรียน 12 คนจาก 30 คนชอบฟุตบอล คิดเป็น 40%",true,"12/30 × 100 = 40%"],
+["ทำแบบฝึกหัดได้  เจ็ดในสิบ คิดเป็น 70%",true,"7/10 = 0.7 = 70%"],
+["มีดินสอเสีย 4 แท่งจาก 40 แท่ง คิดเป็น 5%",false,"4/40 × 100 = 10%"],
+["ผู้เข้าร่วม 45 คนจาก 60 คน คิดเป็น 75%",true,"45/60 × 100 = 75%"],
+["เสื้อราคา 800 บาท ลด 10% ลด 80 บาท",true,"800 × 10/100 = 80 บาท"],
+["กระเป๋า 600 บาท ลด 20% เหลือ 480 บาท",true,"ลด 120 บาท จึงเหลือ 600 − 120 = 480"],
+["รองเท้า 1,000 บาท ลด 15% เหลือ 850 บาท",true,"ส่วนลด 150 บาท เหลือ 850 บาท"],
+["ของราคา 250 บาท ลด 10% ต้องจ่าย 240 บาท",false,"ลด 25 บาท ต้องจ่าย 225 บาท"],
+["ซื้อสมุด 5 เล่ม เล่มละ 20 บาท ลดรวม 10% จ่าย 90 บาท",true,"ราคารวม 100 บาท ลด 10 บาท เหลือ 90 บาท"],
+["สินค้าราคา 1,200 บาท เพิ่มราคา 10% เป็น 1,320 บาท",true,"เพิ่ม 120 บาท รวม 1,320 บาท"],
+["เสื้อราคา 500 บาท ลด 50% เหลือ 250 บาท",true,"ลดครึ่งหนึ่ง เหลือ 250 บาท"],
+["ของราคา 900 บาท ลด 30% เหลือ 600 บาท",false,"ลด 270 บาท เหลือ 630 บาท"],
+["ซื้อของ 200 บาท จ่ายภาษี 7% เท่ากับภาษี 14 บาท",true,"200 × 7/100 = 14 บาท"],
+["สินค้าราคา 400 บาท เพิ่ม 25% เป็น 450 บาท",false,"เพิ่ม 100 บาท เป็น 500 บาท"],
+["มีเงิน 1,000 บาท ออม 20% เท่ากับ 200 บาท",true,"1,000 × 20/100 = 200 บาท"],
+["เงินเดือน 8,000 บาท เพิ่ม 5% เพิ่มขึ้น 400 บาท",true,"8,000 × 5/100 = 400 บาท"],
+["น้ำผลไม้ 2 ลิตร ดื่มไป 25% เท่ากับ 0.5 ลิตร",true,"2 × 25/100 = 0.5 ลิตร"],
+["แบตเตอรี่เหลือ 35% จากเต็ม 100% หมายถึงเหลือ 65%",false,"ระดับที่เหลือคือ 35% ไม่ใช่ 65%"],
+["แผนที่ย่อระยะทางเหลือ 50% ของเดิม 10 กม. จึงเป็น 5 กม.",true,"10 × 50/100 = 5 กม."],
+["ร้านขายได้ 120 ชิ้น จากเป้าหมาย 100 ชิ้น คิดเป็น 120%",true,"120/100 × 100 = 120%"],
+["คะแนนเพิ่มจาก 40 เป็น 50 เพิ่มขึ้น 25% ของคะแนนเดิม",true,"เพิ่ม 10 คะแนน; 10/40 × 100 = 25%"],
+["ราคาจาก 100 บาท ลดเหลือ 80 บาท ลดลง 20%",true,"ลด 20 บาทจาก 100 บาท = 20%"],
+["มีน้ำตาล 15 กรัมในส่วนผสม 100 กรัม คิดเป็น 15%",true,"15/100 × 100 = 15%"],
+["พื้นที่ปลูกผัก 30 ตารางเมตรจาก 120 ตารางเมตร คิดเป็น 30%",false,"30/120 × 100 = 25%"]
+];
+// ทำความสะอาดข้อความคำถามที่ตั้งใจให้เป็นภาษาธรรมชาติ
+BANK[22][0]="12% ของ 200 เท่ากับ 24";
+BANK[29][0]="25% ของ 64 เท่ากับ 16";
+BANK[37][0]="ทำแบบฝึกหัดได้ 7 ใน 10 คิดเป็น 70%";
+
+const $=id=>document.getElementById(id);
+let players=[], rounds=[], roundIndex=0, matchIndex=0, current=null, qIndex=0, questions=[], answers=[null,null], scores=[0,0], turn=0, timerId=null, seconds=15, locked=false, stats={correct:0,played:0};
+let soundOn=true, audioCtx=null;
+function beep(freq=550,duration=.09){if(!soundOn)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=freq;o.connect(g);g.connect(audioCtx.destination);g.gain.setValueAtTime(.07,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);o.start();o.stop(audioCtx.currentTime+duration)}catch(e){}}
+function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function addPlayer(){let name=$("playerName").value.trim();if(!name)return alert("กรุณาพิมพ์ชื่อผู้เข้าแข่งขัน");if(players.length>=32)return alert("เพิ่มได้สูงสุด 32 คน");if(players.some(p=>p.toLocaleLowerCase()===name.toLocaleLowerCase()))return alert("มีชื่อนี้อยู่แล้ว กรุณาใช้ชื่ออื่น");players.push(name);$("playerName").value="";renderPlayers()}
+function renderPlayers(){$("count").textContent=players.length;$("startBtn").disabled=players.length<2;$("players").innerHTML="";players.forEach((p,i)=>{let d=document.createElement("div");d.className="player-chip";let s=document.createElement("span");s.textContent=(i+1)+". "+p;let b=document.createElement("button");b.textContent="ลบ";b.title="ลบ "+p;b.onclick=()=>{players.splice(i,1);renderPlayers()};d.append(s,b);$("players").append(d)})}
+function initGame(){if(players.length<2)return;rounds=[];roundIndex=0;matchIndex=0;stats={correct:0,played:0};let entrants=shuffle(players);$("setup").classList.add("hidden");$("champion").classList.add("hidden");$("game").classList.remove("hidden");makeRound(entrants)}
+function roundName(n,total){if(total===2)return "รอบชิงชนะเลิศ";if(total===4)return "รอบรองชนะเลิศ";if(total===8)return "รอบ 8 คน";if(total===16)return "รอบ 16 คน";if(n===0)return "รอบแรก";return "รอบ "+(n+1)}
+function makeRound(entrants){let shuffled=shuffle(entrants),pairs=[],bye=null;if(shuffled.length%2){bye=shuffled.pop()}for(let i=0;i<shuffled.length;i+=2)pairs.push({a:shuffled[i],b:shuffled[i+1],score:null,winner:null,loser:null,bye:false});let label=roundName(roundIndex,entrants.length);rounds.push({label,pairs,bye});matchIndex=0;renderBracket();if(pairs.length===0){finishChampion(bye);return}loadMatch()}
+function loadMatch(){$("nextQuestion").onclick=nextQuestion;let r=rounds[roundIndex];if(matchIndex>=r.pairs.length){let winners=r.pairs.map(m=>m.winner).filter(Boolean);if(r.bye)winners.push(r.bye);if(winners.length===1){finishChampion(winners[0]);return}roundIndex++;makeRound(winners);return}
+current=r.pairs[matchIndex];$("roundLabel").textContent=r.label+(r.bye?" • "+r.bye+" ผ่านอัตโนมัติ":"");$("matchLabel").textContent=`คู่ที่ ${matchIndex+1} / ${r.pairs.length}`;$("nameA").textContent=current.a;$("nameB").textContent=current.b;scores=[0,0];qIndex=0;questions=shuffle(BANK).slice(0,5);playQuestion()}
+function playQuestion(){answers=[null,null];turn=0;locked=false;$("reveal").classList.add("hidden");$("answerArea").classList.remove("hidden");$("question").textContent=questions[qIndex][0]+" ใช่หรือไม่?";$("qLabel").textContent=`ข้อ ${qIndex+1} / 5`;$("qProgress").style.width=(qIndex/5*100)+"%";$("scoreA").textContent=scores[0]+" คะแนน";$("scoreB").textContent=scores[1]+" คะแนน";showTurn()}
+function showTurn(){clearInterval(timerId);locked=false;seconds=15;$("timer").textContent=seconds+" วินาที";$("turnNote").textContent=`ถึงตาของ ${turn===0?current.a:current.b} • กรุณาส่งอุปกรณ์ให้ผู้เล่นคนนี้`; $("phaseLabel").textContent=turn===0?"ผู้แข่งขัน A":"ผู้แข่งขัน B";$("yesBtn").disabled=false;$("noBtn").disabled=false;timerId=setInterval(()=>{seconds--;$("timer").textContent=seconds+" วินาที";if(seconds<=5)beep(330,.05);if(seconds<=0){clearInterval(timerId);submitAnswer(null)}},1000)}
+function submitAnswer(value){if(locked)return;locked=true;clearInterval(timerId);answers[turn]=value;$("yesBtn").disabled=true;$("noBtn").disabled=true;beep(650);if(turn===0){turn=1;$("turnNote").textContent="บันทึกคำตอบผู้แข่งขัน A แล้ว • ส่งอุปกรณ์ให้ผู้แข่งขัน B";setTimeout(showTurn,650)}else revealAnswers()}
+function revealAnswers(){let q=questions[qIndex],correct=q[1];for(let i=0;i<2;i++){if(answers[i]===correct){scores[i]++;stats.correct++}stats.played++}
+$("answerArea").classList.add("hidden");$("reveal").classList.remove("hidden");$("timer").textContent="ตรวจคำตอบแล้ว";$("phaseLabel").textContent="เฉลยพร้อมกัน";$("turnNote").textContent="เปิดเผยคำตอบของทั้งสองคนพร้อมกัน";$("answerA").innerHTML=answerMarkup(current.a,answers[0],correct);$("answerB").innerHTML=answerMarkup(current.b,answers[1],correct);$("explanation").innerHTML="<b>เฉลย: "+(correct?"ใช่ ✓":"ไม่ใช่ ✕")+"</b><br>"+q[2];$("scoreA").textContent=scores[0]+" คะแนน";$("scoreB").textContent=scores[1]+" คะแนน";$("qProgress").style.width=((qIndex+1)/5*100)+"%";$("nextQuestion").textContent=qIndex===4?"สรุปผลการแข่งขัน ➜":(qIndex>=5?"ตัดสินผล ➜":"ข้อต่อไป ➜");
+if(qIndex>=5 && scores[0]!==scores[1]) $("nextQuestion").textContent="ตัดสินผู้ชนะ ➜";
+}
+function answerMarkup(name,ans,correct){let label=ans===null?"หมดเวลา / ไม่ตอบ":ans?"ใช่":"ไม่ใช่";let ok=ans===correct;return `<b>${escapeHtml(name)}</b><br>คำตอบ: ${label}<br><strong class="${ok?"correct":"wrong"}">${ans===null?"ไม่ได้คะแนน":ok?"ถูกต้อง +1 คะแนน":"ไม่ถูกต้อง +0 คะแนน"}</strong>`}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function nextQuestion(){
+ if(qIndex<4){qIndex++;playQuestion();return}
+ if(qIndex===4){if(scores[0]===scores[1]){suddenDeath();return}finishMatch(scores[0]>scores[1]?0:1);return}
+ if(scores[0]!==scores[1]){finishMatch(scores[0]>scores[1]?0:1);return}
+ qIndex++;suddenNext();
+}
+function suddenDeath(){$("turnNote").textContent="⚡ คะแนนเสมอกัน! เข้าสู่ Sudden Death ตอบทีละข้อจนกว่าจะมีผู้ชนะ";$("phaseLabel").textContent="SUDDEN DEATH";qIndex=5;questions=[...questions,...shuffle(BANK).slice(0,15)];suddenNext()}
+function suddenNext(){answers=[null,null];turn=0;locked=false;$("reveal").classList.add("hidden");$("answerArea").classList.remove("hidden");$("question").textContent="⚡ SUDDEN DEATH: "+questions[qIndex][0]+" ใช่หรือไม่?";$("qLabel").textContent="รอบตัดสิน • ข้อ "+(qIndex-4);$("qProgress").style.width="100%";showTurn()}
+function finishMatch(winnerIndex){let winner=winnerIndex===0?current.a:current.b,loser=winnerIndex===0?current.b:current.a;let m=rounds[roundIndex].pairs[matchIndex];m.score=[...scores];m.winner=winner;m.loser=loser;renderBracket();$("answerArea").classList.add("hidden");$("reveal").classList.remove("hidden");$("answerA").innerHTML=`<b>${escapeHtml(current.a)}</b><br>${scores[0]} คะแนน`; $("answerB").innerHTML=`<b>${escapeHtml(current.b)}</b><br>${scores[1]} คะแนน`;$("explanation").innerHTML=`🏆 <b class="correct">${escapeHtml(winner)} ชนะและผ่านเข้ารอบ!</b><br>❌ <span class="wrong">${escapeHtml(loser)} ตกรอบการแข่งขัน</span>`;$("nextQuestion").textContent="ไปยังคู่ถัดไป ➜";$("nextQuestion").onclick=advanceMatch}
+function advanceMatch(){ $("nextQuestion").onclick=nextQuestion;matchIndex++;loadMatch()}
+function finishChampion(name){clearInterval(timerId);$("game").classList.add("hidden");$("champion").classList.remove("hidden");$("champName").textContent=name;$("champStats").innerHTML=`<div class="scorebox"><strong>${rounds.length}</strong>รอบการแข่งขัน</div><div class="scorebox"><strong>${stats.correct}</strong>คำตอบถูกทั้งหมด</div><div class="scorebox"><strong>${stats.played}</strong>ครั้งที่ตอบ`;let c=$("confetti");c.innerHTML="";for(let i=0;i<65;i++){let el=document.createElement("i");el.style.left=Math.random()*100+"%";el.style.background=["#ffd166","#ff5ca8","#55d8ff","#8df0a9","#fff"][i%5];el.style.animationDelay=(Math.random()*3)+"s";el.style.animationDuration=(2.5+Math.random()*2.5)+"s";c.append(el)}beep(880,.3);renderBracket()}
+function renderBracket(){$("bracket").innerHTML="";rounds.forEach((r,ri)=>{let col=document.createElement("div");col.className="round-col";let h=document.createElement("h3");h.textContent=r.label;col.append(h);if(r.bye){let b=document.createElement("div");b.className="match-card";b.innerHTML=`<b>${escapeHtml(r.bye)}</b><br><small>ผ่านเข้ารอบอัตโนมัติ</small>`;col.append(b)}r.pairs.forEach((m,i)=>{let d=document.createElement("div");d.className="match-card";let a=m.winner===m.a?"winner":m.loser===m.a?"loser":"";let b=m.winner===m.b?"winner":m.loser===m.b?"loser":"";d.innerHTML=`<small>คู่ที่ ${i+1}</small><br><span class="${a}">${escapeHtml(m.a)}</span> ${m.score?`(${m.score[0]})`:""}<br><span class="${b}">${escapeHtml(m.b)}</span> ${m.score?`(${m.score[1]})`:""}${m.winner?`<br><small>ผู้ชนะ: <b class="winner">${escapeHtml(m.winner)}</b></small>`:""}`;col.append(d)});$("bracket").append(col)})}
+function backHome(){if(!confirm("กลับหน้าลงทะเบียน? ความคืบหน้าการแข่งขันปัจจุบันจะถูกยกเลิก"))return;clearInterval(timerId);$("game").classList.add("hidden");$("champion").classList.add("hidden");$("setup").classList.remove("hidden");renderPlayers()}
+$("addBtn").onclick=addPlayer;$("playerName").addEventListener("keydown",e=>{if(e.key==="Enter")addPlayer()});$("startBtn").onclick=initGame;$("yesBtn").onclick=()=>submitAnswer(true);$("noBtn").onclick=()=>submitAnswer(false);$("nextQuestion").onclick=nextQuestion;$("backBtn").onclick=backHome;$("restartBtn").onclick=()=>{clearInterval(timerId);players=[];rounds=[];renderPlayers();$("champion").classList.add("hidden");$("setup").classList.remove("hidden")};$("clearBtn").onclick=()=>{players=[];renderPlayers()};$("demoBtn").onclick=()=>{players=["น้องต้น","น้องฟ้า","น้องพีช","น้องภูมิ","น้องข้าวหอม","น้องบอส","น้องน้ำ","น้องเมฆ"];renderPlayers()};
+renderPlayers();
+</script>
+</body></html>
